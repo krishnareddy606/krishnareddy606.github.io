@@ -1,0 +1,1916 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kota Venkata Krishna Reddy — B.Tech AI &amp; ML Student, Hyderabad</title>
+  <meta
+    name="description"
+    content="Kota Venkata Krishna Reddy — final-year B.Tech student in Artificial Intelligence and Machine Learning at Malla Reddy University, Hyderabad. Two live machine learning web apps built with Python."
+  />
+
+  <!-- Google Fonts: Archivo Black (Display), Inter (Body), JetBrains Mono (Mono) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    /* ==========================================================================
+       DESIGN TOKENS
+       ========================================================================== */
+    :root {
+      --bg-primary: #ffffff;
+      --bg-secondary: #fafafa;
+      --bg-chip: #f2f2f2;
+      --bg-placeholder: #f4f4f5;
+
+      --accent: #a3d400;
+      --accent-soft: rgba(163, 212, 0, 0.14);
+
+      --text-primary: #0a0a0a;
+      --text-secondary: #5a5a5a;
+      --text-muted: #aaaaaa;
+
+      --border: #e5e5e5;
+      --shadow-hover: 0 14px 34px -10px rgba(10, 10, 10, 0.08),
+                      0 4px 12px -4px rgba(163, 212, 0, 0.12);
+
+      --font-display: "Archivo Black", sans-serif;
+      --font-body: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+      --container-max: 1200px;
+      --nav-height: 72px;
+      --radius-sm: 6px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --ease-fast: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* ==========================================================================
+       RESET & BASE
+       ========================================================================== */
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: var(--nav-height);
+      font-size: 16px;
+    }
+
+    body {
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      font-family: var(--font-body);
+      font-size: 1rem;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    ul {
+      list-style: none;
+    }
+
+    img,
+    svg {
+      display: block;
+    }
+
+    /* Subtle grain/noise overlay (~2.5% opacity) */
+    .grain-overlay {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0.025;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    }
+
+    /* ==========================================================================
+       LAYOUT UTILITIES
+       ========================================================================== */
+    .container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin-inline: auto;
+      padding-inline: clamp(1.25rem, 4vw, 2.5rem);
+    }
+
+    .section {
+      padding-block: clamp(4.5rem, 8vw, 7rem);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section--alt {
+      background-color: var(--bg-secondary);
+    }
+
+    .section-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      margin-bottom: 1.25rem;
+    }
+
+    .section-label::before {
+      content: "";
+      width: 18px;
+      height: 2px;
+      background-color: var(--accent);
+      display: inline-block;
+    }
+
+    .section-heading {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 4.5vw, 3.5rem);
+      line-height: 0.98;
+      letter-spacing: -0.03em;
+      text-transform: uppercase;
+      color: var(--text-primary);
+      margin-bottom: clamp(2rem, 4vw, 3.25rem);
+    }
+
+    .section-heading .accent {
+      color: var(--accent);
+    }
+
+    /* Mono chips */
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 500;
+      padding: 0.35rem 0.75rem;
+      border-radius: var(--radius-sm);
+      background-color: var(--bg-chip);
+      color: var(--text-primary);
+      border: 1px solid var(--border);
+      transition: border-color 200ms var(--ease-fast),
+                  background-color 200ms var(--ease-fast);
+    }
+
+    .chip:hover {
+      border-color: var(--accent);
+      background-color: var(--accent-soft);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 0.85rem 1.5rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: background-color 220ms var(--ease-fast),
+                  color 220ms var(--ease-fast),
+                  border-color 220ms var(--ease-fast),
+                  transform 220ms var(--ease-fast);
+    }
+
+    .btn--accent {
+      background-color: var(--accent);
+      color: var(--text-primary);
+      border-color: var(--accent);
+    }
+
+    .btn--accent:hover,
+    .btn--accent:active {
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      border-color: var(--accent);
+      box-shadow: var(--shadow-hover);
+      transform: translateY(-2px);
+    }
+
+    .btn--outline {
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      border-color: var(--border);
+    }
+
+    .btn--outline:hover,
+    .btn--outline:active {
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      border-color: var(--accent);
+      box-shadow: var(--shadow-hover);
+      transform: translateY(-2px);
+    }
+
+    /* ==========================================================================
+       SCROLL REVEAL MOTION
+       ========================================================================== */
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      filter: blur(4px);
+      transition: opacity 380ms var(--ease-fast),
+                  transform 380ms var(--ease-fast),
+                  filter 380ms var(--ease-fast);
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+      filter: blur(0);
+    }
+
+    .stagger-item {
+      opacity: 0;
+      transform: translateY(14px);
+      filter: blur(3px);
+      transition: opacity 340ms var(--ease-fast),
+                  transform 340ms var(--ease-fast),
+                  filter 340ms var(--ease-fast),
+                  border-color 220ms var(--ease-fast),
+                  box-shadow 220ms var(--ease-fast);
+    }
+
+    .stagger-item.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+      filter: blur(0);
+    }
+
+    /* ==========================================================================
+       1. NAVBAR
+       ========================================================================== */
+    .navbar {
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - clamp(1.5rem, 5vw, 3rem));
+      max-width: var(--container-max);
+      height: 64px;
+      z-index: 1000;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background-color: rgba(255, 255, 255, 0.86);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: 0 10px 30px -10px rgba(10, 10, 10, 0.08);
+    }
+
+    .navbar__inner {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-inline: 0.75rem 1.5rem;
+    }
+
+    .navbar__logo {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1.5px solid var(--border);
+      background-color: var(--bg-primary);
+      font-family: var(--font-display);
+      font-size: 0.85rem;
+      letter-spacing: -0.02em;
+      text-transform: uppercase;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      transition: border-color 200ms var(--ease-fast),
+                  background-color 200ms var(--ease-fast),
+                  transform 200ms var(--ease-fast);
+    }
+
+    .navbar__logo-text {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 2px;
+      line-height: 1;
+    }
+
+    .navbar__logo-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background-color: var(--accent);
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    .navbar__logo:hover {
+      border-color: var(--accent);
+      background-color: var(--accent-soft);
+      transform: scale(1.04);
+    }
+
+    .navbar__links {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+    }
+
+    .navbar__link {
+      position: relative;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      padding-block: 0.25rem;
+      transition: color 200ms var(--ease-fast);
+    }
+
+    .navbar__link::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -2px;
+      width: 100%;
+      height: 2px;
+      background-color: var(--accent);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 220ms var(--ease-fast);
+    }
+
+    .navbar__link:hover,
+    .navbar__link.is-active {
+      color: var(--text-primary);
+    }
+
+    .navbar__link:hover::after,
+    .navbar__link.is-active::after {
+      transform: scaleX(1);
+    }
+
+    /* Mobile Hamburger */
+    .navbar__toggle {
+      display: none;
+      background: transparent;
+      border: none;
+      width: 42px;
+      height: 42px;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: var(--text-primary);
+    }
+
+    .navbar__mobile {
+      display: none;
+      position: fixed;
+      top: 90px;
+      left: clamp(0.75rem, 2.5vw, 1.5rem);
+      right: clamp(0.75rem, 2.5vw, 1.5rem);
+      background-color: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: 0 16px 36px -12px rgba(10, 10, 10, 0.12);
+      padding: 1rem 1.5rem 1.25rem;
+      z-index: 999;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .navbar__mobile.is-open {
+      display: flex;
+    }
+
+    .navbar__mobile .navbar__link {
+      font-size: 0.95rem;
+      padding-block: 0.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .navbar__mobile .navbar__link:last-child {
+      border-bottom: none;
+    }
+
+    /* ==========================================================================
+       2. HERO
+       ========================================================================== */
+    .hero {
+      min-height: 100vh;
+      min-height: 100svh;
+      padding-top: calc(var(--nav-height) + 2.5rem);
+      padding-bottom: 2.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+      background-color: var(--bg-primary);
+    }
+
+    .hero__main {
+      margin-block: auto;
+      padding-block: 2rem;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .hero__name {
+      font-family: var(--font-display);
+      font-size: clamp(1.85rem, 10.2vw, 8.75rem);
+      line-height: 0.9;
+      letter-spacing: -0.04em;
+      text-transform: uppercase;
+      text-align: center;
+      align-self: center;
+      width: 100%;
+      margin-bottom: 1.25rem;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 320' preserveAspectRatio='none'%3E%3Crect width='1200' height='320' fill='%230a0a0a'/%3E%3Cpath d='M0 0 L320 0 L240 320 L0 320 Z' fill='%23d4d4d4'/%3E%3Cpath d='M0 190 L280 140 L260 320 L0 320 Z' fill='%235f7c00'/%3E%3Cpath d='M180 0 L520 0 L420 320 L140 320 Z' fill='%23262626'/%3E%3Cpath d='M250 0 L620 0 L540 160 L220 190 Z' fill='%23a3d400'/%3E%3Cpath d='M480 0 L780 0 L680 320 L420 320 Z' fill='%230a0a0a'/%3E%3Cpath d='M650 0 L1020 0 L920 320 L580 320 Z' fill='%23a3d400'/%3E%3Cpath d='M690 210 Q850 120 1040 240 L1020 320 L650 320 Z' fill='%230a0a0a'/%3E%3Cpath d='M920 0 L1200 0 L1200 320 L880 320 Z' fill='%23262626'/%3E%3Cpath d='M960 0 L1140 0 L1050 180 L900 130 Z' fill='%23c8ec48'/%3E%3C/svg%3E");
+      background-size: 200% 100%;
+      background-position: 0% 50%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      white-space: nowrap;
+      max-width: 100%;
+      animation: heroColorFlow 8s ease-in-out infinite;
+    }
+
+    @keyframes heroColorFlow {
+      0% {
+        background-position: 0% 50%;
+      }
+      50% {
+        background-position: 100% 50%;
+      }
+      100% {
+        background-position: 0% 50%;
+      }
+    }
+
+    .hero__resume-wrap {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      align-self: flex-end;
+      gap: 0.5rem;
+      margin-bottom: 0;
+    }
+
+    .hero__resume-pills {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+    }
+
+    .hero__resume-btn {
+      width: 58px;
+      height: 44px;
+      border-radius: 999px;
+      background-color: var(--bg-primary);
+      border: 1px solid var(--border);
+      color: var(--text-primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 20px -6px rgba(10, 10, 10, 0.08);
+      transition: transform 200ms var(--ease-fast),
+                  border-color 200ms var(--ease-fast),
+                  box-shadow 200ms var(--ease-fast);
+    }
+
+    .hero__resume-btn:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .hero__resume-label {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+    }
+
+    .hero__title {
+      font-family: var(--font-mono);
+      font-size: clamp(0.95rem, 1.8vw, 1.25rem);
+      font-weight: 600;
+      color: var(--accent);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 0.65rem;
+    }
+
+    .hero__tagline {
+      font-size: clamp(1.1rem, 2vw, 1.4rem);
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 0.75rem;
+    }
+
+    .hero__positioning {
+      max-width: 700px;
+      font-size: clamp(1rem, 1.3vw, 1.125rem);
+      color: var(--text-secondary);
+      margin-bottom: 2rem;
+    }
+
+    .hero__chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+
+    .hero__scroll-wrap {
+      display: flex;
+      justify-content: center;
+      width: 100%;
+    }
+
+    .hero__scroll {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      transition: color 200ms var(--ease-fast);
+    }
+
+    .hero__scroll:hover {
+      color: var(--text-primary);
+    }
+
+    .hero__scroll-arrow {
+      display: inline-block;
+      color: var(--accent);
+      font-size: 1rem;
+      animation: slowBounce 2.2s ease-in-out infinite;
+    }
+
+    @keyframes slowBounce {
+      0%, 100% {
+        transform: translateY(0);
+      }
+      50% {
+        transform: translateY(6px);
+      }
+    }
+
+    /* ==========================================================================
+       3. SKILLS MARQUEE
+       ========================================================================== */
+    .marquee-band {
+      width: 100%;
+      overflow: hidden;
+      background-color: var(--bg-primary);
+      border-bottom: 1px solid var(--border);
+      padding-block: 1.35rem;
+      user-select: none;
+    }
+
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marqueeScroll 28s linear infinite;
+    }
+
+    .marquee-band:hover .marquee-track {
+      animation-play-state: paused;
+    }
+
+    .marquee-group {
+      display: flex;
+      align-items: center;
+      gap: 1.75rem;
+      padding-right: 1.75rem;
+      font-family: var(--font-mono);
+      font-size: clamp(1rem, 2vw, 1.35rem);
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-primary);
+      white-space: nowrap;
+    }
+
+    .marquee-sep {
+      color: var(--accent);
+      font-size: 1.1em;
+    }
+
+    @keyframes marqueeScroll {
+      0% {
+        transform: translateX(0);
+      }
+      100% {
+        transform: translateX(-50%);
+      }
+    }
+
+    /* ==========================================================================
+       4. ABOUT
+       ========================================================================== */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: clamp(2rem, 5vw, 4rem);
+      align-items: start;
+    }
+
+    .about-copy {
+      display: flex;
+      flex-direction: column;
+      gap: 1.15rem;
+      font-size: 1.0625rem;
+      color: var(--text-secondary);
+    }
+
+    .about-copy strong {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+    }
+
+    .stat-card {
+      background-color: var(--bg-primary);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1.5rem;
+      transition: transform 240ms var(--ease-fast),
+                  border-color 240ms var(--ease-fast),
+                  box-shadow 240ms var(--ease-fast);
+    }
+
+    .stat-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--accent);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .stat-card__value {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 3.5vw, 2.75rem);
+      line-height: 1;
+      color: var(--accent);
+      margin-bottom: 0.5rem;
+    }
+
+    .stat-card__label {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+    }
+
+    .about-education {
+      margin-top: 2.5rem;
+      padding-top: 1.75rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 0.95rem;
+    }
+
+    .about-education__item {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .about-education__title {
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .about-education__school {
+      color: var(--text-secondary);
+    }
+
+    .about-education__date {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      background-color: var(--bg-chip);
+      padding: 0.3rem 0.7rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+    }
+
+    /* ==========================================================================
+       5. CORE CAPABILITIES
+       ========================================================================== */
+    .capabilities-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+    }
+
+    .capability-card {
+      background-color: var(--bg-primary);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1.6rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.1rem;
+      transition: transform 240ms var(--ease-fast),
+                  border-color 240ms var(--ease-fast),
+                  box-shadow 240ms var(--ease-fast);
+    }
+
+    .capability-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .capability-card__header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .capability-card__title {
+      font-family: var(--font-mono);
+      font-size: 0.88rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-primary);
+    }
+
+    .capability-card__index {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .capability-card__chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    /* ==========================================================================
+       6. TECH STACK (TOOLKIT)
+       ========================================================================== */
+    .toolkit-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 1rem;
+    }
+
+    .tool-tile {
+      background-color: var(--bg-primary);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1.35rem 0.9rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+      text-align: center;
+      transition: transform 220ms var(--ease-fast),
+                  border-color 220ms var(--ease-fast),
+                  box-shadow 220ms var(--ease-fast);
+    }
+
+    .tool-tile img {
+      width: 32px;
+      height: 32px;
+      object-fit: contain;
+      filter: grayscale(100%);
+      opacity: 0.8;
+      transition: filter 220ms var(--ease-fast),
+                  transform 220ms var(--ease-fast),
+                  opacity 220ms var(--ease-fast);
+    }
+
+    .tool-tile__name {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      transition: color 220ms var(--ease-fast);
+    }
+
+    .tool-tile:hover {
+      transform: scale(1.03);
+      border-color: var(--accent);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .tool-tile:hover img {
+      filter: grayscale(0%);
+      opacity: 1;
+      transform: scale(1.08);
+    }
+
+    .tool-tile:hover .tool-tile__name {
+      color: var(--text-primary);
+    }
+
+    /* ==========================================================================
+       7. SELECTED PROJECTS
+       ========================================================================== */
+    .projects-list {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+
+    .project-card {
+      position: relative;
+      background-color: var(--bg-primary);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: clamp(1.25rem, 3vw, 2rem);
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      gap: clamp(1.5rem, 3.5vw, 2.5rem);
+      align-items: center;
+      transition: transform 240ms var(--ease-fast),
+                  border-color 240ms var(--ease-fast),
+                  box-shadow 240ms var(--ease-fast);
+    }
+
+    .project-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .project-card__media {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      width: 100%;
+      background-color: var(--bg-placeholder);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      overflow: hidden;
+    }
+
+    .project-card__media-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      transition: transform 300ms var(--ease-fast);
+    }
+
+    .project-card__media-img.is-contain {
+      object-fit: contain;
+      object-position: center;
+      background-color: var(--bg-primary);
+      padding: 1.5rem;
+    }
+
+    .project-card:hover .project-card__media-img {
+      transform: scale(1.02);
+    }
+
+    .project-card__tabs {
+      position: absolute;
+      bottom: 0.65rem;
+      left: 0.65rem;
+      display: inline-flex;
+      gap: 0.35rem;
+      padding: 0.3rem;
+      background-color: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+    }
+
+    .project-card__tab {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 0.28rem 0.6rem;
+      border-radius: 4px;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: background-color 180ms var(--ease-fast),
+                  color 180ms var(--ease-fast);
+    }
+
+    .project-card__tab:hover {
+      color: var(--text-primary);
+    }
+
+    .project-card__tab.is-active {
+      background-color: var(--accent);
+      color: var(--text-primary);
+    }
+
+    .project-card__media-num {
+      font-size: 0.72rem;
+      color: var(--text-secondary);
+      background-color: var(--bg-primary);
+      border: 1px solid var(--border);
+      padding: 0.2rem 0.55rem;
+      border-radius: var(--radius-sm);
+    }
+
+    .project-card__body {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .project-card__meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .project-card__index {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    .project-card__year {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .project-card__tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .project-card__title {
+      font-family: var(--font-display);
+      font-size: clamp(1.5rem, 2.5vw, 2rem);
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      text-transform: uppercase;
+      color: var(--text-primary);
+    }
+
+    .project-card__desc {
+      color: var(--text-secondary);
+      font-size: 0.98rem;
+    }
+
+    .project-card__actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      padding-top: 0.25rem;
+    }
+
+    /* ==========================================================================
+       8. EXPERIENCE
+       ========================================================================== */
+    .experience-list {
+      display: flex;
+      flex-direction: column;
+      border-top: 1px solid var(--border);
+    }
+
+    .exp-item {
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      gap: clamp(1rem, 3vw, 2.5rem);
+      padding-block: 2.25rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .exp-item__left {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .exp-item__num {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .exp-item__logo {
+      width: 144px;
+      height: 144px;
+      margin-top: 0.1rem;
+      align-self: center;
+      padding: 0;
+      background-color: var(--bg-primary);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      object-fit: contain;
+    }
+
+    .exp-item__date {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+    }
+
+    .exp-item__right {
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+
+    .exp-item__role {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.3;
+    }
+
+    .exp-item__company {
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    .exp-item__bullets {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      color: var(--text-secondary);
+    }
+
+    .exp-item__bullets li {
+      position: relative;
+      padding-left: 1.2rem;
+    }
+
+    .exp-item__bullets li::before {
+      content: "→";
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+    }
+
+    .exp-item__tools {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      padding-top: 0.25rem;
+    }
+
+    /* ==========================================================================
+       9. LET'S CONNECT & FOOTER
+       ========================================================================== */
+    .connect-section {
+      padding-block: clamp(4.5rem, 8vw, 7rem);
+      background-color: var(--bg-primary);
+    }
+
+    .connect-box {
+      padding-bottom: 0;
+    }
+
+    .connect-heading {
+      font-family: var(--font-display);
+      font-size: clamp(2.25rem, 6vw, 5rem);
+      line-height: 0.95;
+      letter-spacing: -0.03em;
+      text-transform: uppercase;
+      color: var(--text-primary);
+      margin-bottom: 1.25rem;
+    }
+
+    .connect-heading .accent {
+      color: var(--accent);
+    }
+
+    .connect-cta {
+      font-size: 1.125rem;
+      color: var(--text-secondary);
+      max-width: 620px;
+      margin-bottom: 2rem;
+    }
+
+    .connect-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .footer-bar {
+      padding-top: 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .footer-bar__top {
+      color: var(--text-secondary);
+      transition: color 200ms var(--ease-fast);
+    }
+
+    .footer-bar__top:hover {
+      color: var(--accent);
+    }
+
+    /* ==========================================================================
+       RESPONSIVE BREAKPOINTS
+       ========================================================================== */
+    @media (max-width: 960px) {
+      .about-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .capabilities-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .toolkit-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .project-card {
+        grid-template-columns: 1fr;
+      }
+
+      .exp-item {
+        grid-template-columns: 1fr;
+        gap: 0.75rem;
+      }
+
+      .exp-item__logo {
+        width: 96px;
+        height: 96px;
+        align-self: flex-start;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .navbar__links {
+        display: none;
+      }
+
+      .navbar__toggle {
+        display: inline-flex;
+      }
+
+      .hero__main {
+        padding-block: 1rem;
+      }
+
+      .about-education__item {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .capabilities-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .toolkit-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0.75rem;
+      }
+
+      .stat-card {
+        padding: 1.1rem;
+      }
+
+      .project-card__tabs {
+        bottom: 0.45rem;
+        left: 0.45rem;
+      }
+
+      .project-card__actions .btn {
+        flex: 1 1 auto;
+      }
+
+      .connect-actions .btn {
+        flex: 1 1 calc(50% - 0.5rem);
+        min-width: 140px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+
+      .reveal,
+      .stagger-item {
+        opacity: 1;
+        transform: none;
+        filter: none;
+      }
+    }
+
+    /* --- name subline under the hero wordmark --- */
+    .hero__sub {
+      font-family: var(--font-mono);
+      font-size: clamp(0.62rem, 1.05vw, 0.9rem);
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      text-align: center;
+      margin: 0 auto 1.6rem;
+      max-width: 60ch;
+    }
+
+    @media (max-width: 640px) {
+      .hero__sub { letter-spacing: 0.1em; }
+    }
+  </style>
+</head>
+<body id="top">
+  <!-- Subtle background grain -->
+  <div class="grain-overlay" aria-hidden="true"></div>
+
+  <!-- 1. NAVBAR -->
+  <header class="navbar">
+    <div class="container navbar__inner">
+      <a href="#top" class="navbar__logo" aria-label="Home">
+        <span class="navbar__logo-text">
+          <span>KR</span>
+          <span class="navbar__logo-dot" aria-hidden="true"></span>
+        </span>
+      </a>
+
+      <nav class="navbar__links" aria-label="Primary navigation">
+        <a href="#about" class="navbar__link">About</a>
+        <a href="#capabilities" class="navbar__link">Skills</a>
+        <a href="#projects" class="navbar__link">Projects</a>
+        <a href="#experience" class="navbar__link">Experience</a>
+        <a href="#contact" class="navbar__link">Contact</a>
+      </nav>
+
+      <button
+        class="navbar__toggle"
+        id="navToggle"
+        type="button"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+      >
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="4" y1="7" x2="20" y2="7"></line>
+          <line x1="4" y1="12" x2="20" y2="12"></line>
+          <line x1="4" y1="17" x2="20" y2="17"></line>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <nav class="navbar__mobile" id="mobileNav" aria-label="Mobile navigation">
+        <a href="#about" class="navbar__link">About</a>
+        <a href="#capabilities" class="navbar__link">Skills</a>
+        <a href="#projects" class="navbar__link">Projects</a>
+        <a href="#experience" class="navbar__link">Experience</a>
+        <a href="#contact" class="navbar__link">Contact</a>
+  </nav>
+
+  <main>
+    <!-- 2. HERO -->
+    <section class="hero" aria-label="Introduction">
+      <div class="container hero__main">
+        <div class="section-label">00 Intro</div>
+
+        <h1 class="hero__name">KRISHNA REDDY</h1>
+
+        <p class="hero__sub">Kota Venkata Krishna Reddy · B.Tech Artificial Intelligence &amp; Machine Learning, 2027</p>
+
+        <div class="hero__resume-wrap">
+          <div class="hero__resume-pills">
+            <a
+              href="assets/Kota-Venkata-Krishna-Reddy-Resume.pdf"
+              class="hero__resume-btn"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="View Resume"
+              title="View Resume"
+            >
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"></path>
+                <circle cx="12" cy="12" r="3"></circle>
+              </svg>
+            </a>
+            <a
+              href="assets/Kota-Venkata-Krishna-Reddy-Resume.pdf"
+              class="hero__resume-btn"
+              download
+              aria-label="Download Resume"
+              title="Download Resume"
+            >
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3v12"></path>
+                <path d="m7 10 5 5 5-5"></path>
+                <path d="M5 20h14"></path>
+              </svg>
+            </a>
+          </div>
+          <span class="hero__resume-label">Resume</span>
+        </div>
+      </div>
+
+      <div class="container hero__scroll-wrap">
+        <a href="#about" class="hero__scroll">
+          <span>Scroll to enter</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- 3. SKILLS MARQUEE -->
+    <div class="marquee-band" aria-label="Core technologies marquee">
+      <div class="marquee-track">
+        <div class="marquee-group">
+          <span>Python</span><span class="marquee-sep" aria-hidden="true">✦</span>
+          <span>Java</span><span class="marquee-sep" aria-hidden="true">✦</span>
+          <span>SQL</span><span class="marquee-sep" aria-hidden="true">✦</span>
+          <span>scikit-learn</span><span class="marquee-sep" aria-hidden="true">✦</span>
+          <span>pandas</span><span class="marquee-sep" aria-hidden="true">✦</span>
+          <span>NumPy</span><span class="marquee-sep" aria-hidden="true">✦</span>
+          <span>Streamlit</span><span class="marquee-sep" aria-hidden="true">✦</span>
+          <span>Git</span><span class="marquee-sep" aria-hidden="true">✦</span>
+          <span>GitHub</span><span class="marquee-sep" aria-hidden="true">✦</span>
+          <span>Vercel</span><span class="marquee-sep" aria-hidden="true">✦</span>
+        </div>
+        <!-- Duplicate group for seamless infinite loop -->
+        <div class="marquee-group" aria-hidden="true">
+          <span>Python</span><span class="marquee-sep">✦</span>
+          <span>Java</span><span class="marquee-sep">✦</span>
+          <span>SQL</span><span class="marquee-sep">✦</span>
+          <span>scikit-learn</span><span class="marquee-sep">✦</span>
+          <span>pandas</span><span class="marquee-sep">✦</span>
+          <span>NumPy</span><span class="marquee-sep">✦</span>
+          <span>Streamlit</span><span class="marquee-sep">✦</span>
+          <span>Git</span><span class="marquee-sep">✦</span>
+          <span>GitHub</span><span class="marquee-sep">✦</span>
+          <span>Vercel</span><span class="marquee-sep">✦</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. ABOUT -->
+    <section id="about" class="section section--alt">
+      <div class="container reveal">
+        <div class="section-label">01 About</div>
+        <h2 class="section-heading">
+          Building with <span class="accent">purpose</span>
+        </h2>
+
+        <div class="about-grid">
+          <div class="about-copy">
+            <p>
+              I'm <strong>Kota Venkata Krishna Reddy</strong>, a final-year B.Tech student in
+              <strong>Artificial Intelligence and Machine Learning</strong> at Malla Reddy University, Hyderabad.
+            </p>
+            <p>
+              I learn by building. The two projects on this page are working web apps, live and free for anyone to use:
+              one checks a resume against a job description, the other screens a job post for the warning signs of a
+              scam.
+            </p>
+            <p>
+              I'm a fresher, and I would rather show working software than describe it. Python and Java are at beginner
+              level, MySQL is basic, and every number either app reports comes from code you can read in the
+              repository.
+            </p>
+          </div>
+
+          <div class="stats-grid" data-stagger-group>
+            <div class="stat-card stagger-item">
+              <div class="stat-card__value">7.57</div>
+              <div class="stat-card__label">CGPA (B.Tech)</div>
+            </div>
+            <div class="stat-card stagger-item">
+              <div class="stat-card__value">2</div>
+              <div class="stat-card__label">Live apps</div>
+            </div>
+            <div class="stat-card stagger-item">
+              <div class="stat-card__value">100%</div>
+              <div class="stat-card__label">SSC (10th) score</div>
+            </div>
+            <div class="stat-card stagger-item">
+              <div class="stat-card__value">2027</div>
+              <div class="stat-card__label">Graduating</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="about-education">
+          <div class="about-education__item">
+            <div>
+              <span class="about-education__title">B.Tech in Artificial Intelligence &amp; Machine Learning</span>
+              <span class="about-education__school"> — Malla Reddy University, Hyderabad</span>
+            </div>
+            <span class="about-education__date">2023 – 2027 (final year) · CGPA: 7.57 / 10</span>
+          </div>
+
+          <div class="about-education__item">
+            <div>
+              <span class="about-education__title">Intermediate (12th) — MPC</span>
+              <span class="about-education__school"> — Sri VIBM Junior College, Vijayawada</span>
+            </div>
+            <span class="about-education__date">2021 – 2023 · 81.9%</span>
+          </div>
+
+          <div class="about-education__item">
+            <div>
+              <span class="about-education__title">SSC (10th)</span>
+              <span class="about-education__school"> — Sri Sarada Vidyanikethan High School, Prakasam District, Andhra Pradesh</span>
+            </div>
+            <span class="about-education__date">2021 · 100% overall, 100% in English</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. CORE CAPABILITIES -->
+    <section id="capabilities" class="section">
+      <div class="container reveal">
+        <div class="section-label">02 Capabilities</div>
+        <h2 class="section-heading">
+          Core <span class="accent">capabilities</span>
+        </h2>
+
+        <div class="capabilities-grid" data-stagger-group>
+          <article class="capability-card stagger-item">
+            <div class="capability-card__header">
+              <h3 class="capability-card__title">Languages</h3>
+              <span class="capability-card__index">01</span>
+            </div>
+            <div class="capability-card__chips">
+              <span class="chip">Python</span>
+              <span class="chip">Java</span>
+              <span class="chip">SQL (MySQL)</span>
+            </div>
+          </article>
+
+          <article class="capability-card stagger-item">
+            <div class="capability-card__header">
+              <h3 class="capability-card__title">Machine Learning</h3>
+              <span class="capability-card__index">02</span>
+            </div>
+            <div class="capability-card__chips">
+              <span class="chip">scikit-learn</span>
+              <span class="chip">TF-IDF</span>
+              <span class="chip">Logistic regression</span>
+              <span class="chip">Cross-validation</span>
+            </div>
+          </article>
+
+          <article class="capability-card stagger-item">
+            <div class="capability-card__header">
+              <h3 class="capability-card__title">Web apps</h3>
+              <span class="capability-card__index">03</span>
+            </div>
+            <div class="capability-card__chips">
+              <span class="chip">Streamlit</span>
+              <span class="chip">pypdf</span>
+              <span class="chip">python-docx</span>
+              <span class="chip">joblib</span>
+            </div>
+          </article>
+
+          <article class="capability-card stagger-item">
+            <div class="capability-card__header">
+              <h3 class="capability-card__title">Data</h3>
+              <span class="capability-card__index">04</span>
+            </div>
+            <div class="capability-card__chips">
+              <span class="chip">pandas</span>
+              <span class="chip">NumPy</span>
+              <span class="chip">Excel / spreadsheets</span>
+              <span class="chip">CSV</span>
+            </div>
+          </article>
+
+          <article class="capability-card stagger-item">
+            <div class="capability-card__header">
+              <h3 class="capability-card__title">Deployment</h3>
+              <span class="capability-card__index">05</span>
+            </div>
+            <div class="capability-card__chips">
+              <span class="chip">GitHub</span>
+              <span class="chip">Streamlit Community Cloud</span>
+              <span class="chip">Vercel</span>
+            </div>
+          </article>
+
+          <article class="capability-card stagger-item">
+            <div class="capability-card__header">
+              <h3 class="capability-card__title">Everyday tools</h3>
+              <span class="capability-card__index">06</span>
+            </div>
+            <div class="capability-card__chips">
+              <span class="chip">Windows</span>
+              <span class="chip">MS Word</span>
+              <span class="chip">MS Excel</span>
+              <span class="chip">PowerPoint</span>
+              <span class="chip">ChatGPT</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. TECH STACK (TOOLKIT) -->
+    <section id="toolkit" class="section section--alt">
+      <div class="container reveal">
+        <div class="section-label">03 Toolkit</div>
+        <h2 class="section-heading">
+          Tech <span class="accent">stack</span>
+        </h2>
+
+        <div class="toolkit-grid" data-stagger-group>
+          <div class="tool-tile stagger-item">
+            <img src="assets/icons/python.svg" alt="Python logo" loading="lazy" />
+            <span class="tool-tile__name">Python</span>
+          </div>
+          <div class="tool-tile stagger-item">
+            <img src="assets/icons/java.svg" alt="Java logo" loading="lazy" />
+            <span class="tool-tile__name">Java</span>
+          </div>
+          <div class="tool-tile stagger-item">
+            <img src="assets/icons/mysql.svg" alt="MySQL logo" loading="lazy" />
+            <span class="tool-tile__name">MySQL</span>
+          </div>
+          <div class="tool-tile stagger-item">
+            <img src="assets/icons/scikitlearn.svg" alt="scikit-learn logo" loading="lazy" />
+            <span class="tool-tile__name">scikit-learn</span>
+          </div>
+          <div class="tool-tile stagger-item">
+            <img src="assets/icons/pandas.svg" alt="pandas logo" loading="lazy" />
+            <span class="tool-tile__name">pandas</span>
+          </div>
+          <div class="tool-tile stagger-item">
+            <img src="assets/icons/numpy.svg" alt="NumPy logo" loading="lazy" />
+            <span class="tool-tile__name">NumPy</span>
+          </div>
+          <div class="tool-tile stagger-item">
+            <img src="assets/icons/streamlit.svg" alt="Streamlit logo" loading="lazy" />
+            <span class="tool-tile__name">Streamlit</span>
+          </div>
+          <div class="tool-tile stagger-item">
+            <img src="assets/icons/git.svg" alt="Git logo" loading="lazy" />
+            <span class="tool-tile__name">Git</span>
+          </div>
+          <div class="tool-tile stagger-item">
+            <img src="assets/icons/github.svg" alt="GitHub logo" loading="lazy" />
+            <span class="tool-tile__name">GitHub</span>
+          </div>
+          <div class="tool-tile stagger-item">
+            <img src="assets/icons/vercel.svg" alt="Vercel logo" loading="lazy" />
+            <span class="tool-tile__name">Vercel</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. SELECTED PROJECTS -->
+    <section id="projects" class="section">
+      <div class="container reveal">
+        <div class="section-label">04 Work</div>
+        <h2 class="section-heading">
+          Selected <span class="accent">projects</span>
+        </h2>
+
+        <div class="projects-list" data-stagger-group>
+          <!-- Project 01 -->
+          <article class="project-card stagger-item">
+            <div class="project-card__media">
+              <img
+                src="assets/matcher.png"
+                alt="Resume vs Job Description Matcher, live app showing a match score of 56 out of 100"
+                class="project-card__media-img"
+              />
+            </div>
+
+            <div class="project-card__body">
+              <div class="project-card__meta">
+                <span class="project-card__index">01 / 02</span>
+                <span class="project-card__year">2026 · Live · Free to use</span>
+              </div>
+
+              <div class="project-card__tags">
+                <span class="chip">Python</span>
+                <span class="chip">scikit-learn</span>
+                <span class="chip">Streamlit</span>
+              </div>
+
+              <h3 class="project-card__title">Resume vs Job Description Matcher</h3>
+
+              <p class="project-card__desc">
+                Paste a resume and a job description and get a match score, the skills the job asks for that the resume
+                does not show, and the lines to add. Scores 70% skill coverage over a 119-skill dictionary plus 30%
+                TF-IDF text similarity, with no API keys and nothing leaving the app.
+              </p>
+
+              <div class="project-card__actions">
+                <a href="https://krishna-resume-matcher.streamlit.app/" class="btn btn--accent" target="_blank" rel="noopener noreferrer">
+                  View Project ↗
+                </a>
+                <a href="https://github.com/krishnareddy606/resume-jd-matcher" class="btn btn--outline" target="_blank" rel="noopener noreferrer">
+                  GitHub ↗
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 02 -->
+          <article class="project-card stagger-item">
+            <div class="project-card__media">
+              <img
+                src="assets/detector.png"
+                alt="Fake Job Post Detector, live app showing a risk score of 91 out of 100 for a scam post"
+                class="project-card__media-img"
+                loading="lazy"
+              />
+            </div>
+
+            <div class="project-card__body">
+              <div class="project-card__meta">
+                <span class="project-card__index">02 / 02</span>
+                <span class="project-card__year">2026 · Live · Free to use</span>
+              </div>
+
+              <div class="project-card__tags">
+                <span class="chip">Python</span>
+                <span class="chip">scikit-learn</span>
+                <span class="chip">Streamlit</span>
+              </div>
+
+              <h3 class="project-card__title">Fake Job Post Detector</h3>
+
+              <p class="project-card__desc">
+                Paste a job post or a message from a recruiter and get a risk score with the reasons behind it: money up
+                front, Aadhaar or PAN requests, WhatsApp-only contact, guaranteed placement. 13 rules plus a TF-IDF and
+                logistic regression model trained on 17,880 real postings from the EMSCAD research dataset.
+              </p>
+
+              <div class="project-card__actions">
+                <a href="https://krishna-fake-job-detector.streamlit.app/" class="btn btn--accent" target="_blank" rel="noopener noreferrer">
+                  View Project ↗
+                </a>
+                <a href="https://github.com/krishnareddy606/fake-job-detector" class="btn btn--outline" target="_blank" rel="noopener noreferrer">
+                  GitHub ↗
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. EXPERIENCE -->
+    <section id="experience" class="section section--alt">
+      <div class="container reveal">
+        <div class="section-label">05 Experience</div>
+        <h2 class="section-heading">
+          Project <span class="accent">experience</span>
+        </h2>
+
+        <div class="experience-list" data-stagger-group>
+          <!-- Entry 01 -->
+          <article class="exp-item stagger-item">
+            <div class="exp-item__left">
+              <span class="exp-item__num">01</span>
+              <span class="exp-item__date">2026</span>
+            </div>
+
+            <div class="exp-item__right">
+              <h3 class="exp-item__role">
+                Independent project <span class="exp-item__company">· Resume vs Job Description Matcher</span>
+              </h3>
+
+              <ul class="exp-item__bullets">
+                <li>Built a Streamlit app that scores a resume against a job description and lists the skills it is missing.</li>
+                <li>Wrote the 119-skill dictionary with 383 spellings, and the scoring: skill coverage plus TF-IDF similarity.</li>
+                <li>Added resume checks for contact links, numbers in bullets and filler phrases, and a downloadable report.</li>
+              </ul>
+
+              <div class="exp-item__tools">
+                <span class="chip">Python</span>
+                <span class="chip">scikit-learn</span>
+                <span class="chip">Streamlit</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Entry 02 -->
+          <article class="exp-item stagger-item">
+            <div class="exp-item__left">
+              <span class="exp-item__num">02</span>
+              <span class="exp-item__date">2026</span>
+            </div>
+
+            <div class="exp-item__right">
+              <h3 class="exp-item__role">
+                Independent project <span class="exp-item__company">· Fake Job Post Detector</span>
+              </h3>
+
+              <ul class="exp-item__bullets">
+                <li>Built a scam detector that scores a job post from 0 to 100 and shows the reasons that moved the score.</li>
+                <li>Wrote 13 rules for the things scam posts do, including fees up front, Aadhaar or PAN requests and WhatsApp-only contact.</li>
+                <li>Trained and cross-validated a TF-IDF plus logistic regression model on 17,880 real postings from the EMSCAD dataset.</li>
+              </ul>
+
+              <div class="exp-item__tools">
+                <span class="chip">Python</span>
+                <span class="chip">scikit-learn</span>
+                <span class="chip">Streamlit</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. LET'S CONNECT & FOOTER -->
+    <section id="contact" class="connect-section">
+      <div class="container reveal">
+        <div class="connect-box">
+          <div class="section-label">06 Contact</div>
+          <h2 class="connect-heading">
+            LET'S CONNECT AND BUILD SOMETHING GREAT <span class="accent">↗</span>
+          </h2>
+          <p class="connect-cta">
+            I'm a fresher looking for an entry-level role in machine learning or software, and I'm happy to talk about
+            anything on this page. Open the two apps first if you want to see the work.
+          </p>
+
+          <div class="connect-actions">
+            <a href="mailto:krishnakota085@gmail.com" class="btn btn--accent">
+              Email ↗
+            </a>
+            <a href="assets/Kota-Venkata-Krishna-Reddy-Resume.pdf" class="btn btn--outline" target="_blank" rel="noopener noreferrer">
+              Resume ↗
+            </a>
+            <a href="https://linkedin.com/in/venkata-krishna-reddy-kota-730a82344" class="btn btn--outline" target="_blank" rel="noopener noreferrer">
+              LinkedIn ↗
+            </a>
+            <a href="https://github.com/krishnareddy606" class="btn btn--outline" target="_blank" rel="noopener noreferrer">
+              GitHub ↗
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      // 1. Mobile Navigation Toggle
+      const navToggle = document.getElementById("navToggle");
+      const mobileNav = document.getElementById("mobileNav");
+
+      if (navToggle && mobileNav) {
+        navToggle.addEventListener("click", () => {
+          const isOpen = mobileNav.classList.toggle("is-open");
+          navToggle.setAttribute("aria-expanded", String(isOpen));
+        });
+
+        mobileNav.querySelectorAll("a").forEach((link) => {
+          link.addEventListener("click", () => {
+            mobileNav.classList.remove("is-open");
+            navToggle.setAttribute("aria-expanded", "false");
+          });
+        });
+      }
+
+      // 2. Section Reveal (fade-up + slight blur) via IntersectionObserver
+      const revealTargets = document.querySelectorAll(".reveal");
+      const staggerGroups = document.querySelectorAll("[data-stagger-group]");
+
+      const revealObserver = new IntersectionObserver(
+        (entries, observer) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target);
+          });
+        },
+        { threshold: 0.12, rootMargin: "0px 0px -40px 0px" }
+      );
+
+      revealTargets.forEach((el) => revealObserver.observe(el));
+
+      // 3. Staggered Grid Reveal (80ms apart)
+      const staggerObserver = new IntersectionObserver(
+        (entries, observer) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            const items = entry.target.querySelectorAll(".stagger-item");
+            items.forEach((item, index) => {
+              item.style.transitionDelay = `${index * 80}ms`;
+              item.classList.add("is-visible");
+            });
+            observer.unobserve(entry.target);
+          });
+        },
+        { threshold: 0.1, rootMargin: "0px 0px -30px 0px" }
+      );
+
+      staggerGroups.forEach((group) => staggerObserver.observe(group));
+
+      // 4. Active Nav Link Highlight on Scroll
+      const sections = document.querySelectorAll("section[id]");
+      const navLinks = document.querySelectorAll(".navbar__links .navbar__link");
+
+      const navObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            const id = entry.target.getAttribute("id");
+            navLinks.forEach((link) => {
+              const href = link.getAttribute("href");
+              link.classList.toggle("is-active", href === `#${id}` || (id === "toolkit" && href === "#capabilities"));
+            });
+          });
+        },
+        { threshold: 0.35 }
+      );
+
+      sections.forEach((section) => navObserver.observe(section));
+
+      // 5. Project Card Gallery Tabs
+      document.querySelectorAll("[data-gallery]").forEach((gallery) => {
+        const img = gallery.querySelector("[data-gallery-img]");
+        const tabs = gallery.querySelectorAll(".project-card__tab");
+
+        tabs.forEach((tab) => {
+          tab.addEventListener("click", () => {
+            tabs.forEach((t) => t.classList.remove("is-active"));
+            tab.classList.add("is-active");
+
+            img.src = tab.dataset.src;
+            img.alt = tab.dataset.alt;
+            img.classList.toggle("is-contain", tab.dataset.fit === "contain");
+          });
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
