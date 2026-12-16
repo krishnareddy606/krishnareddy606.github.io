@@ -110,18 +110,12 @@ main{width:58%;padding:clamp(3rem,9vh,6rem) 0 clamp(4rem,10vh,7rem)}
 .contact__links a:hover{color:var(--accent)}
 .foot{padding:2rem 0 0;font-family:var(--mono);font-size:.68rem;letter-spacing:.08em;opacity:.6}
 /* mobile nav */
-.mnav{position:fixed;left:0;right:0;bottom:0;z-index:60;display:none;background:rgba(10,25,47,.92);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:.55rem .5rem}
-[data-theme="light"] .mnav{background:rgba(247,249,251,.94)}
-.mnav ul{display:flex;justify-content:space-around}
-.mnav a{font-family:var(--mono);font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;color:var(--text);display:block;padding:.3rem .4rem;text-align:center}
-.mnav a b{display:block;color:var(--accent);font-size:.62rem;margin-bottom:.15rem}
 @media (max-width:900px){
   .layout{flex-direction:column;gap:0}
   .side,.side__nav,main{width:100%;max-width:none;position:static;height:auto}
   .side{padding:clamp(3rem,10vh,5rem) 0 1rem}
   .side__foot{margin-top:1.6rem}
   main{padding:1rem 0 5.5rem}
-  .mnav{display:block}
   .proj{grid-template-columns:1fr;gap:.9rem}
   .proj__shot{aspect-ratio:16/10}
   .skill{grid-template-columns:1fr;gap:.2rem}
@@ -204,7 +198,6 @@ main{width:58%;padding:clamp(3rem,9vh,6rem) 0 clamp(4rem,10vh,7rem)}
 </section>
 </main>
 </div>
-<nav class="mnav" aria-label="Sections"><ul><li><a href="#about"><b>01</b>About</a></li><li><a href="#skills"><b>02</b>Skills</a></li><li><a href="#projects"><b>03</b>Projects</a></li><li><a href="#education"><b>04</b>Education</a></li><li><a href="#contact"><b>05</b>Contact</a></li></ul></nav>
 
 <script>
 (function(){
