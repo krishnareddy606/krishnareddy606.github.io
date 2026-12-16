@@ -72,7 +72,7 @@ main{width:58%;padding:clamp(3rem,9vh,6rem) 0 clamp(4rem,10vh,7rem)}
 .skill p{font-size:.92rem;line-height:1.6}
 /* projects */
 .projects{display:flex;flex-direction:column;gap:.4rem}
-.proj{position:relative;display:grid;grid-template-columns:150px 1fr;gap:1.2rem;padding:1.1rem .9rem;border-radius:10px;border:1px solid transparent;transition:border-color .3s,background-color .3s,transform .3s var(--ease);overflow:hidden}
+.proj{position:relative;display:block;padding:1.1rem .9rem;border-radius:10px;border:1px solid transparent;transition:border-color .3s,background-color .3s,transform .3s var(--ease);overflow:hidden}
 .proj::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .3s;
   background:radial-gradient(320px circle at var(--mx,50%) var(--my,50%),rgba(100,255,218,.10),transparent 65%)}
 .proj:hover{border-color:rgba(100,255,218,.18);background:rgba(100,255,218,.03)}
@@ -171,7 +171,6 @@ main{width:58%;padding:clamp(3rem,9vh,6rem) 0 clamp(4rem,10vh,7rem)}
   <p class="sec__label"><span>03.</span> Projects</p>
   <h2>Projects</h2>
   <div class="projects"><article class="proj">
-      <div class="proj__shot"><img src="assets/matcher.webp" alt="Result screen of the Resume vs Job Description Matcher" loading="lazy"></div>
       <div class="proj__body">
         <h3><a href="https://krishna-resume-matcher.streamlit.app/" target="_blank" rel="noopener">Resume vs Job Description Matcher <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></h3>
         <p class="proj__desc">Paste a resume and a job description, get a match score, the skills the job asks for that the resume does not show, and the lines to add. Skill coverage over a 119-skill dictionary carries 70% of the score and TF-IDF text similarity the other 30%. No API keys, nothing leaves the app.</p>
@@ -179,7 +178,6 @@ main{width:58%;padding:clamp(3rem,9vh,6rem) 0 clamp(4rem,10vh,7rem)}
         <div class="proj__links"><a href="https://krishna-resume-matcher.streamlit.app/" target="_blank" rel="noopener">Open the app</a><a href="https://github.com/krishnareddy606/resume-jd-matcher" target="_blank" rel="noopener">Code</a></div>
       </div>
     </article><article class="proj">
-      <div class="proj__shot"><img src="assets/detector.webp" alt="Result screen of the Fake Job Post Detector" loading="lazy"></div>
       <div class="proj__body">
         <h3><a href="https://krishna-fake-job-detector.streamlit.app/" target="_blank" rel="noopener">Fake Job Post Detector <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></h3>
         <p class="proj__desc">Paste a job post or a recruiter message and get a risk score with the reasons behind it: money up front, Aadhaar or PAN requests, WhatsApp-only contact, guaranteed placement. Thirteen rules plus a TF-IDF and logistic regression model trained on 17,880 real postings from the EMSCAD research dataset.</p>
