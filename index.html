@@ -1268,6 +1268,7 @@
     }
 
     /* --- name subline under the hero wordmark --- */
+    .hero__name { font-size: clamp(1.7rem, 8.2vw, 7rem); }
     .hero__sub {
       font-family: var(--font-mono);
       font-size: clamp(0.62rem, 1.05vw, 0.9rem);
@@ -1280,7 +1281,8 @@
     }
 
     @media (max-width: 640px) {
-      .hero__sub { letter-spacing: 0.1em; }
+      .hero__name { font-size: clamp(1.7rem, 8.2vw, 7rem); }
+    .hero__sub { letter-spacing: 0.1em; }
     }
   </style>
 </head>
@@ -1339,7 +1341,7 @@
 
         <h1 class="hero__name">KRISHNA REDDY</h1>
 
-        <p class="hero__sub">Kota Venkata Krishna Reddy · B.Tech Artificial Intelligence &amp; Machine Learning, 2027</p>
+        <p class="hero__sub">Kota Venkata Krishna Reddy · B.Tech AI &amp; Machine Learning · 2027</p>
 
         <div class="hero__resume-wrap">
           <div class="hero__resume-pills">
